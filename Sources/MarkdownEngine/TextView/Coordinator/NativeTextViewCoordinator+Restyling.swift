@@ -215,6 +215,7 @@ extension NativeTextViewCoordinator {
         if let nativeTextView = textView as? NativeTextView {
             nativeTextView.updateWideTableOverlays()
         }
+        postOutlineIfChanged(in: textView)
     }
 
     @discardableResult
