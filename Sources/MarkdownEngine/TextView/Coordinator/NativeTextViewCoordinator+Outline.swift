@@ -85,6 +85,14 @@ extension NativeTextViewCoordinator {
         return content.offset(from: tlm.documentRange.location, to: fragment.rangeInElement.location)
     }
 
+    /// Posts the headings and the read heading again, for a host that started listening late.
+    func handleOutlineRequest() {
+        guard let textView else { return }
+        postedOutline = []
+        postedReadingLocation = nil
+        postOutlineIfChanged(in: textView)
+    }
+
     /// Brings the heading at `userInfo["range"]` to the top of whichever scroll holds the text.
     func handleRevealHeading(_ notification: Notification) {
         guard let textView, let range = notification.userInfo?["range"] as? NSRange,

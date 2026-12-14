@@ -284,6 +284,8 @@ public struct MarkdownEditorBus: Sendable {
     public var revealHeading: Notification.Name?
     /// Roci fork: posted by the engine as reading moves, `userInfo["location"] as? Int`: the read heading's, or -1.
     public var readingHeadingDidChange: Notification.Name?
+    /// Roci fork: posted by the host as its outline appears; the engine posts its headings and read heading again.
+    public var outlineRequest: Notification.Name?
 
     public init(
         applyBoldRequest: Notification.Name? = nil,
@@ -310,7 +312,8 @@ public struct MarkdownEditorBus: Sendable {
         replaceAll: Notification.Name? = nil,
         outlineDidChange: Notification.Name? = nil,
         revealHeading: Notification.Name? = nil,
-        readingHeadingDidChange: Notification.Name? = nil
+        readingHeadingDidChange: Notification.Name? = nil,
+        outlineRequest: Notification.Name? = nil
     ) {
         self.applyBoldRequest = applyBoldRequest
         self.applyItalicRequest = applyItalicRequest
@@ -337,6 +340,7 @@ public struct MarkdownEditorBus: Sendable {
         self.outlineDidChange = outlineDidChange
         self.revealHeading = revealHeading
         self.readingHeadingDidChange = readingHeadingDidChange
+        self.outlineRequest = outlineRequest
     }
 
     public static let `default` = MarkdownEditorBus()

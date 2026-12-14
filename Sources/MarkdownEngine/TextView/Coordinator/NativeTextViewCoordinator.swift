@@ -523,6 +523,11 @@ public final class NativeTextViewCoordinator: NSObject, NSTextViewDelegate {
                 self?.handleReplaceAll(notification)
             })
         }
+        if let name = bus.outlineRequest {
+            busObservers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                self?.handleOutlineRequest()
+            })
+        }
         if let name = bus.revealHeading {
             busObservers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] notification in
                 self?.handleRevealHeading(notification)
