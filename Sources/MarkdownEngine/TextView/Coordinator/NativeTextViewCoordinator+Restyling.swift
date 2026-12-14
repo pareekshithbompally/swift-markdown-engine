@@ -265,6 +265,7 @@ extension NativeTextViewCoordinator {
            let nativeTextView = textView as? NativeTextView {
             nativeTextView.updateWideTableOverlays()
         }
+        postOutlineIfChanged(in: textView)
         return wideTableAnchorRanges
     }
 

@@ -278,6 +278,12 @@ public struct MarkdownEditorBus: Sendable {
     /// The engine posts `findResults` with the count still matching afterward
     /// (non-zero only if the replacement itself contains the query).
     public var replaceAll: Notification.Name?
+    /// Roci fork: posted by the engine when its headings change, `userInfo["headings"] as? [MarkdownOutlineHeading]`.
+    public var outlineDidChange: Notification.Name?
+    /// Roci fork: posted by the host to bring a heading's line to the top, `userInfo["range"] as? NSRange`.
+    public var revealHeading: Notification.Name?
+    /// Roci fork: posted by the engine as reading moves, `userInfo["location"] as? Int`: the read heading's, or -1.
+    public var readingHeadingDidChange: Notification.Name?
 
     public init(
         applyBoldRequest: Notification.Name? = nil,
@@ -301,7 +307,10 @@ public struct MarkdownEditorBus: Sendable {
         findQuery: Notification.Name? = nil,
         findResults: Notification.Name? = nil,
         replaceCurrent: Notification.Name? = nil,
-        replaceAll: Notification.Name? = nil
+        replaceAll: Notification.Name? = nil,
+        outlineDidChange: Notification.Name? = nil,
+        revealHeading: Notification.Name? = nil,
+        readingHeadingDidChange: Notification.Name? = nil
     ) {
         self.applyBoldRequest = applyBoldRequest
         self.applyItalicRequest = applyItalicRequest
@@ -325,6 +334,9 @@ public struct MarkdownEditorBus: Sendable {
         self.findResults = findResults
         self.replaceCurrent = replaceCurrent
         self.replaceAll = replaceAll
+        self.outlineDidChange = outlineDidChange
+        self.revealHeading = revealHeading
+        self.readingHeadingDidChange = readingHeadingDidChange
     }
 
     public static let `default` = MarkdownEditorBus()

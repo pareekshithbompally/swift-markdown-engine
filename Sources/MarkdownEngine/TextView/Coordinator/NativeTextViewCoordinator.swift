@@ -140,6 +140,10 @@ public final class NativeTextViewCoordinator: NSObject, NSTextViewDelegate {
     var lastImageFingerprint: AnyHashable?
     var lastWikiFingerprint: AnyHashable?
     private var busObservers: [NSObjectProtocol] = []
+    /// Roci fork: the headings and the read heading last posted, and whether the scrolls above are watched.
+    var postedOutline: [MarkdownOutlineHeading] = []
+    var postedReadingLocation: Int?
+    var watchesReading = false
     /// The clip view's frame and bounds observers. A block observer stays registered
     /// until it is removed, so an editor that is let go has to remove them (#227).
     var viewportObservers: [NSObjectProtocol] = []
@@ -519,6 +523,11 @@ public final class NativeTextViewCoordinator: NSObject, NSTextViewDelegate {
                 self?.handleReplaceAll(notification)
             })
         }
+        if let name = bus.revealHeading {
+            busObservers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] notification in
+                self?.handleRevealHeading(notification)
+            })
+        }
     }
 
     // Find-in-document highlight handlers live in
@@ -545,6 +554,7 @@ public final class NativeTextViewCoordinator: NSObject, NSTextViewDelegate {
     func stopObservingViewport() {
         viewportObservers.forEach(NotificationCenter.default.removeObserver(_:))
         viewportObservers.removeAll()
+        watchesReading = false
     }
 
     func wikiLinkID(for range: NSRange) -> String? {
